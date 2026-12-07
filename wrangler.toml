@@ -1,0 +1,14 @@
+name = "vitruvian-stories-mcp"
+main = "entry.js"
+compatibility_date = "2026-12-06"
+# Free plan: no paid rate-limit bindings. An in-worker limiter is used instead.
+
+# Optional. Bind a KV namespace as WAITLIST for the optional email waitlist
+# and bot-hit counters. The four MCP tools work without it.
+# [[kv_namespaces]]
+# binding = "WAITLIST"
+# id = "<your-kv-namespace-id>"
+
+# Optional operator secrets (wrangler secret put), not required for the tools:
+#   BOT_LOG_KEY     protects POST /_log
+#   BOTHITS_TOKEN   protects GET /_bothits (Authorization: Bearer)

@@ -1,0 +1,99 @@
+{
+  "provenance": "paraphrased-demo-seed-2022",
+  "note": "Three paraphrased example stories used in the Vitruvian prototype. Not live patient records. Never counted as statistics.",
+  "stories": [
+    {
+      "id": "372",
+      "title": "Neuroborreliosis with a happy ending",
+      "badge": "Seed 2022 · Demo",
+      "short": [
+        "Oral doxycycline after a tick bite, while three blood tests and a lumbar puncture came back negative.",
+        "12 weeks of IV ceftriaxone, then rotating oral antibiotics.",
+        "No rash ever appeared. Diagnosis came from symptoms and history.",
+        "Months of weak legs, poor coordination and memory gaps."
+      ],
+      "points": [
+        "Oral doxycycline (200, then 400 mg a day) after a tick bite. Three ELISA blood tests and a lumbar puncture came back negative.",
+        "12 weeks of IV ceftriaxone, then a series of oral antibiotics. The last symptom, leg weakness, cleared in December 2009.",
+        "No rash appeared at any point. The diagnosis came from symptoms and history, not the standard tests.",
+        "Months of weak legs, poor coordination and trouble with memory and concentration before treatment took hold."
+      ],
+      "tags": [
+        "tick-bite",
+        "leg-weakness",
+        "memory"
+      ],
+      "tag_labels": [
+        "Tick bite",
+        "Leg weakness",
+        "Memory &amp; focus"
+      ],
+      "condition": "Lyme",
+      "age_band": "not given",
+      "duration_band": "about 19 months",
+      "body_html": "\n          <p>I am an ecologist, entomologist and general outdoory person. Before I had Lyme disease, I had never been seriously ill and was a hillwalker, mountain biker and climber. Lyme disease ruled my life for around 19 months, and after long-term antibiotic treatment, I now consider myself cured. I have had no symptoms for 20 months now, and have a healthy baby and have my life back.</p>\n          <p><b>Timeline of my Lyme infection</b></p>\n          <ul class=\"tl\">\n            <li><b>17 May 2008.</b> Bitten by a tick on the Isle of Rum, west coast of Scotland, attached for approx. 24 hrs.</li>\n            <li><b>28 May 2008.</b> First symptoms: headache, stomach ache, sore knees, swollen glands, fluey, stiff neck. I did not have a rash at any point.</li>\n            <li><b>30 May 2008.</b> Admitted to hospital. Unable to bear weight on legs, headache, stiff neck, photophobia, elevated temperature, muscle pain. Lumbar puncture PCR negative. ELISA negative. Started 200 mg/day doxycycline.</li>\n            <li><b>June 2008.</b> Second and third ELISA negative. Walking with a myopathic gait; on bad days could only crawl around the house. Doxycycline increased to 400 mg/day. Second hospital admission; neurological examination and nerve conduction tests normal. Discharged with a diagnosis of \"post viral fatigue\"; antibiotics stopped.</li>\n            <li><b>Late June – July 2008.</b> Lyme diagnosed by two private specialists based on clinical symptoms and history. Ataxia, slowed mental processing and memory problems. Restarted doxycycline while waiting for a decision on IV treatment.</li>\n            <li><b>25 July 2008.</b> Began IV ceftriaxone 2 g/day for 12 weeks. Mental processing, concentration, memory and ataxia improved. Some leg weakness, dizziness, headache and nausea remained.</li>\n            <li><b>17 October 2008.</b> Ended ceftriaxone and began oral antibiotics: amoxicillin, azithromycin and tinidazole, then rifampicin and artesunate. Gradual improvement, with a roughly four-weekly cycle. Phased return to work.</li>\n            <li><b>December 2009.</b> Last symptoms experienced (leg weakness). Stopped all antibiotics. Continue to be well, with no residual effects.</li>\n          </ul>\n          <p style=\"margin-top:14px;font-size:14px;color:var(--muted)\">Lightly shortened for this mockup, and the author's name removed. Seed corpus story from 2022, shown for format only and not counted in any pattern.</p>\n        "
+    },
+    {
+      "id": "390",
+      "title": "A boy builds tolerance to severe food allergies",
+      "badge": "Seed 2022 · Demo",
+      "short": [
+        "Strict avoidance of food and airborne allergens from infancy.",
+        "Allergen drops under the tongue three times a day, with supervised food challenges.",
+        "Even trace contact could set off hives.",
+        "Colds kept turning into bronchitis or pneumonia."
+      ],
+      "points": [
+        "Strict avoidance of food and airborne allergens from infancy, with regular testing.",
+        "Allergen drops under the tongue three times a day for about three and a half years, with supervised food challenges at the clinic.",
+        "Even trace contact could set off hives. Tolerance builds slowly, and it's a long process.",
+        "Colds kept turning into bronchitis or pneumonia before the treatment started to help."
+      ],
+      "tags": [
+        "child",
+        "food-allergy",
+        "eczema"
+      ],
+      "tag_labels": [
+        "Child",
+        "Food allergy",
+        "Eczema"
+      ],
+      "condition": "Allergies",
+      "age_band": "child",
+      "duration_band": "3+ years",
+      "body_html": "<p>A mother found out about her son's allergies when he was about a month old: he had scratched his face raw in his sleep, and testing followed.</p>\n<ul class=\"tl\"><li><b>Infancy onward.</b> A long list of food and airborne allergies, some very sensitive. Strict avoidance was the only option at first.</li>\n<li><b>Trace exposure.</b> A family member ate food with a trace of a nut sauce and later kissed him on the cheek. He broke out in hives straight away.</li>\n<li><b>About 3½ years of treatment.</b> Sublingual immunotherapy: allergen drops under the tongue three times a day, with periodic supervised oral food challenges at the clinic.</li>\n<li><b>Now.</b> He can have small amounts of egg, milk, pine nuts and almonds, none of which he could have before, and he gets sick far less often.</li></ul>\n<p style=\"margin-top:14px;font-size:14px;color:var(--muted)\">Paraphrased and shortened for this mockup. Names of the people, clinic and doctor removed. This originally appeared as a news-style article (rights to be confirmed). Seed corpus story, shown for format only.</p>"
+    },
+    {
+      "id": "318",
+      "title": "Recovering from burnout and Epstein-Barr virus",
+      "badge": "Seed 2022 · Demo",
+      "short": [
+        "Four months of being unwell before an EBV diagnosis.",
+        "Nine to ten hours of sleep a night and a pause from exercise, with a nutritionist's guidance.",
+        "Any exertion set recovery back. Strength took about six months to return.",
+        "Giving up late nights and regular exercise."
+      ],
+      "points": [
+        "About four months of being unwell before an EBV diagnosis, then working with a nutritionist on a full plan.",
+        "Nine to ten hours of sleep a night, a pause from exercise, fewer commitments, community, a somatic therapist, and food and supplement changes.",
+        "Any exertion set recovery back. Strength took about six months to return.",
+        "Giving up late nights, regular exercise and a packed speaking schedule."
+      ],
+      "tags": [
+        "fatigue",
+        "sleep",
+        "rest"
+      ],
+      "tag_labels": [
+        "Fatigue",
+        "Sleep",
+        "Rest"
+      ],
+      "condition": "Epstein-Barr",
+      "age_band": "not given",
+      "duration_band": "about 6 months",
+      "body_html": "<p>After about four months of being sick without knowing why, the author was diagnosed with Epstein-Barr virus and worked with a nutritionist on a plan. Their recovery came down to six parts:</p>\n<ul class=\"tl\"><li><b>1 · Rest.</b> Nine to ten hours of sleep a night and a pause from exercise. It took about six months to regain strength.</li>\n<li><b>2 · Slow down and make space.</b> Speaking engagements cut to no more than two a week.</li>\n<li><b>3 · Connect to community.</b> Leaning on friends and people going through the same thing.</li>\n<li><b>4 · Somatic therapy.</b> Working with a somatic therapist on accumulated stress.</li>\n<li><b>5 · Supplements chosen with a nutritionist.</b> Licorice root, selenium, L-lysine, NAC, D3+K2, B complex, B12 (methylcobalamin), omega-3, CoQ10, magnesium, vitamins C and A, turmeric and probiotics. Doses were set with a provider.</li>\n<li><b>6 · Food.</b> Dairy- and gluten-free, without sugar, alcohol, caffeine or corn, and lots of vegetables, roots and fruit.</li></ul>\n<p style=\"margin-top:14px;font-size:14px;color:var(--muted)\">Summarised from a long seed story, with names removed. A version was published elsewhere (rights to be confirmed). Seed corpus story, shown for format only. It's not advice: talk to your own clinician before changing supplements.</p>"
+    }
+  ]
+}

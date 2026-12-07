@@ -1,0 +1,11 @@
+'.wrangler/
+node_modules/
+.dev.vars
+.env
+.env.*
+*.pem
+*.hex
+.bothits_token
+.logkey
+.DS_Store
+botdoor/registry/
