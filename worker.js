@@ -1,5 +1,5 @@
 // Vitruvian Stories & Remedies — read-only public MCP worker (free Cloudflare Worker).
-// Zero auth, no secrets. Searches are not stored. The only thing stored is an optional waitlist email (POST /waitlist, KV). Catalog is open-web-reference only.
+// Zero auth, no secrets. Searches are not stored. The only thing stored is an optional waitlist email (POST /waitlist, D1; KV fallback). Catalog is open-web-reference only.
 // Public stories: the 94 labeled "Seed 2022 · Demo" examples already published on the Health Stories site (title, condition, tags, short points, takeaway; no full text).
 import catalog from "./data/catalog.json";
 import storiesPack from "./data/stories.json";
@@ -398,7 +398,7 @@ function wlRate(request) {
 async function waitlist(request, env) {
   const origin = request.headers.get("Origin");
   if (origin && !WL_ORIGIN_RE.test(origin)) return json({ ok: false, error: "forbidden" }, 403);
-  if (!env || !env.WAITLIST) return json({ ok: false, error: "unavailable" }, 503);
+  if (!env || (!env.DB && !env.WAITLIST)) return json({ ok: false, error: "unavailable" }, 503);
   if (wlRate(request)) return json({ ok: false, error: "rate_limited" }, 429, { "Retry-After": "600" });
   const body = await readBody(request);
   if (body.error) return body.resp;
@@ -408,6 +408,21 @@ async function waitlist(request, env) {
   const email = String(d.email || "").trim().toLowerCase();
   if (email.length < 6 || email.length > 254 || !WL_EMAIL_RE.test(email)) return json({ ok: false, error: "invalid_email" }, 400);
   const lang = d.lang === "de" ? "de" : "en";
+  if (env.DB) {
+    // Primary store: D1 (own free quota; does not use the shared 1,000 KV writes a day).
+    try {
+      const site = origin ? new URL(origin).hostname : "unknown";
+      const today = new Date().toISOString().slice(0, 10);
+      const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM waitlist WHERE site LIKE '%pages.dev' AND substr(created_at,1,10)=?").bind(today).first();
+      if (c && c.n >= 1000) return json({ ok: false, error: "try_later" }, 503);
+      const prior = await env.DB.prepare("SELECT id FROM waitlist WHERE email=? AND site=? AND product=?").bind(email, site, "vitruvian").first();
+      if (prior) return json({ ok: true, already: true });
+      await env.DB.prepare("INSERT INTO waitlist (email, lang, site, product, page, meta, kind) VALUES (?,?,?,?,?,?,?)").bind(email, lang, site, "vitruvian", String(request.headers.get("Referer") || "").slice(0, 300), "{}", "waitlist").run();
+      return json({ ok: true });
+    } catch {
+      if (!env.WAITLIST) return json({ ok: false, error: "try_later" }, 503);
+    }
+  }
   const key = "e:" + email;
   if (await env.WAITLIST.get(key)) return json({ ok: true, already: true });
   const day = "cap:wl:" + new Date().toISOString().slice(0, 10); // UTC day = Cloudflare quota reset
