@@ -1,8 +1,8 @@
 # Vitruvian Stories MCP
 
-Free, read-only [Model Context Protocol](https://modelcontextprotocol.io/) server for [Health Stories](https://healthstories-59u.pages.dev/). AI agents can look up, search, and compare 366 open-web health modalities (572 verified primary sources) and search three paraphrased demo stories.
+Free, read-only [Model Context Protocol](https://modelcontextprotocol.io/) server for [Health Stories](https://healthstories-59u.pages.dev/). AI agents can look up, search, and compare 575 remedies and integrative approaches with evidence tiers (1,028 primary-source citations) and search 94 labeled example stories (Seed 2022 · Demo). Every result links to its page on the site.
 
-**Not medical advice.** This is a neutral open-web reference plus paraphrased demo stories only. It is not a diagnosis or a treatment. Review primary sources and consult a qualified clinician. Emergencies: 911 or 988.
+**Not medical advice.** This is a neutral open-web reference plus labeled example stories only. Personal experiences are not clinical evidence. It is not a diagnosis or a treatment. Review primary sources and consult a qualified clinician. Emergencies: 911 or 988.
 
 This repository is the public Cloudflare Worker source for the Health Stories tools. It is not the local Vitruvian app, and it does not include personal health records.
 
@@ -18,10 +18,10 @@ This repository is the public Cloudflare Worker source for the Health Stories to
 
 | Tool | What it does |
 | --- | --- |
-| `health_modality_lookup` | Look up one of 366 open-web health modalities by name or alias, with safety caveats and primary sources. |
-| `health_modality_search` | Search the catalog by category or topic keyword. |
-| `health_modality_compare` | Compare 2 to 4 modalities on summaries, caveats, and verified primary sources. |
-| `vitruvian_story_search` | Search the three paraphrased Seed 2022 · Demo stories (format examples only, not live patient records). |
+| `health_modality_lookup` | Look up one of 575 remedies by name or alias, with evidence tier, safety caveats, primary sources and a page link. |
+| `health_modality_search` | Search by symptom or goal in English or German (ranked), or by category or keyword. |
+| `health_modality_compare` | Compare 2 to 4 remedies on summaries, evidence tiers, caveats and primary sources. |
+| `vitruvian_story_search` | Search the 94 labeled example stories (title, condition, tags, short points, takeaway, page link). Not live patient records. |
 
 The worker refuses personal identifiers and individualized clinical questions. Searches are not stored.
 

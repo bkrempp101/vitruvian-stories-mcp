@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.workers.ksystemnotifications.vitruvian-stories-mcp/vitruvian-stories",
   "title": "Vitruvian Stories & Remedies",
-  "description": "Free read-only health modality lookup, search and compare with sources, plus demo stories.",
-  "version": "0.1.1",
+  "description": "Free read-only lookup, search and compare of 575 remedies with sources, plus 94 example stories.",
+  "version": "0.1.2",
   "websiteUrl": "https://healthstories-59u.pages.dev/",
   "repository": {
     "url": "https://github.com/bkrempp101/vitruvian-stories-mcp",

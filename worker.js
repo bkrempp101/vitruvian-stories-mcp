@@ -1,15 +1,16 @@
 // Vitruvian Stories & Remedies — read-only public MCP worker (free Cloudflare Worker).
 // Zero auth, no secrets. Searches are not stored. The only thing stored is an optional waitlist email (POST /waitlist, KV). Catalog is open-web-reference only.
-// Public stories are the three paraphrased Seed 2022 · Demo examples only.
+// Public stories: the 94 labeled "Seed 2022 · Demo" examples already published on the Health Stories site (title, condition, tags, short points, takeaway; no full text).
 import catalog from "./data/catalog.json";
 import storiesPack from "./data/stories.json";
 
 const INFO = {
   name: "vitruvian-stories-mcp",
   title: "Vitruvian Stories & Remedies (read-only)",
-  version: "0.1.0"
+  version: "0.1.2"
 };
-const DISCLAIMER = "Neutral open-web reference and paraphrased demo stories only. Not medical advice, diagnosis, or treatment. Review primary sources and consult a qualified clinician. Emergencies: 911 or 988.";
+const SITE = "https://healthstories-59u.pages.dev";
+const DISCLAIMER = "Neutral open-web reference and labeled example stories only. Personal experiences are not clinical evidence. Not medical advice, diagnosis, or treatment. Review primary sources and consult a qualified clinician. Emergencies: 911 or 988.";
 const REFUSAL = "This reference tool only answers general lookups from public sources and cannot accept personal identifiers, patient records, or individualized medical questions.";
 const MAX_BODY = 64 * 1024;
 const MAX_STR = 200;
@@ -79,24 +80,36 @@ function shapeMod(m) {
     commonly_tried_for: m.commonly_tried_for || [],
     safety_caveats: m.caveats || [],
     provenance: "open-web-reference",
-    verified_sources: m.sources || []
+    verified_sources: m.sources || [],
+    evidence_tier: m.strength_tier || null,
+    evidence_score: Number.isFinite(m.strength_score) ? m.strength_score : null,
+    safety_flag: !!m.safety_flag,
+    page_url: SITE + "/remedies/" + encodeURIComponent(m.id) + "/",
+    markdown_url: SITE + "/remedies/" + encodeURIComponent(m.id) + ".md"
   };
 }
 function mods() {
   return (catalog.modalities || []).filter((m) => m && m.provenance === "open-web-reference");
 }
+const STORY_NOTE = "Labeled example (Seed 2022 · Demo): an archived personal experience scrubbed of personal identifiers. Not clinical evidence, not a live patient record, not medical advice.";
+let STORY_CACHE = null;
 function publicStories() {
-  return (storiesPack.stories || []).map((s) => ({
-    id: s.id,
+  if (STORY_CACHE) return STORY_CACHE;
+  const list = Array.isArray(storiesPack) ? storiesPack : (storiesPack.stories || []);
+  STORY_CACHE = list.map((s) => ({
+    id: String(s.id),
     title: s.title,
-    badge: s.badge || "Seed 2022 · Demo",
-    tags: s.tags || [],
-    condition: s.condition || "",
-    age_band: s.age_band || "",
-    duration_band: s.duration_band || "",
+    badge: "Seed 2022 · Demo",
+    condition: s.cond || s.condition || "",
+    tags: s.tagl ? s.tagl.map((t) => String(t).replace(/&amp;/g, "&")) : (s.tags || []),
+    timeline: s.timel || s.duration_band || "",
+    age_band: s.agel || s.age_band || "",
     key_points: Array.isArray(s.short) ? s.short : (s.points || []),
-    note: "Paraphrased demo example of the Health Stories format. Not a live patient record. Never counted in statistics."
+    takeaway: s.takeaway || "",
+    page_url: SITE + "/#/story/" + encodeURIComponent(String(s.id)),
+    note: STORY_NOTE
   }));
+  return STORY_CACHE;
 }
 
 function lookup(a) {
@@ -313,15 +326,26 @@ function storySearch(a) {
   if (blocked(a)) return { refused: true, message: REFUSAL };
   const q = clip(a.query || a.q).toLowerCase();
   const items = publicStories();
-  const rows = !q ? items : items.filter((s) => [s.title, s.condition, s.badge, ...(s.tags || []), ...(s.key_points || [])].join(" ").toLowerCase().includes(q));
-  return { count: rows.length, stories: rows, provenance: storiesPack.provenance, note: DISCLAIMER };
+  let lim = Number(a.limit);
+  if (!Number.isFinite(lim)) lim = 10;
+  lim = Math.min(25, Math.max(1, Math.floor(lim)));
+  let rows = !q ? items : items.filter((s) => [s.title, s.condition, s.takeaway, ...(s.tags || []), ...(s.key_points || [])].join(" ").toLowerCase().includes(q));
+  if (q && !rows.length) {
+    const words = q.split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w));
+    if (words.length) rows = items.filter((s) => { const h = [s.title, s.condition, s.takeaway, ...(s.tags || []), ...(s.key_points || [])].join(" ").toLowerCase(); return words.some((w) => h.includes(w)); });
+  }
+  return { total_public_stories: items.length, matched_count: rows.length, returned_count: Math.min(rows.length, lim), stories: rows.slice(0, lim), collection: "Seed 2022 · Demo (labeled examples)", browse_url: SITE + "/#/read", note: DISCLAIMER };
 }
 
+const N_MODS = mods().length;
+const N_SRC = catalog.total_verified_sources || 0;
+const N_STORIES = publicStories().length;
+const RO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const TOOLS = [
-  { name: "health_modality_lookup", title: "Vitruvian: open-web modality lookup", description: "Look up one of 366 open-web health modalities by name or alias, with safety caveats and primary sources. Zero patient data. Not medical advice.", inputSchema: { type: "object", required: ["query"], properties: { query: { type: "string", maxLength: 200 } } }, run: lookup },
-  { name: "health_modality_search", title: "Vitruvian: search modalities", description: "Search 366 open-web health modalities by category or topic keyword.", inputSchema: { type: "object", properties: { keyword: { type: "string", maxLength: 200 }, category: { type: "string", maxLength: 80 }, limit: { type: "integer", minimum: 1, maximum: 25 } } }, run: search },
-  { name: "health_modality_compare", title: "Vitruvian: compare modalities", description: "Compare 2 to 4 modalities on summaries, caveats, and verified primary sources.", inputSchema: { type: "object", required: ["modalities"], properties: { modalities: { type: "array", minItems: 2, maxItems: 4, items: { type: "string", maxLength: 200 } } } }, run: compare },
-  { name: "vitruvian_story_search", title: "Vitruvian: search public demo Health Stories", description: "Search the three paraphrased Seed 2022 · Demo stories (format examples only, not live patient records).", inputSchema: { type: "object", properties: { query: { type: "string", maxLength: 200 } } }, run: storySearch }
+  { name: "health_modality_lookup", title: "Health Stories: remedy lookup", description: "Look up one of " + N_MODS + " remedies and integrative approaches (open-web reference, " + N_SRC + " primary-source citations) by name or alias. Returns summary, what people try it for, safety caveats, evidence tier, sources and a link to its page. Zero patient data. Not medical advice.", inputSchema: { type: "object", required: ["query"], properties: { query: { type: "string", maxLength: 200, description: "Remedy name, alias or id, e.g. berberine, LDN, acupuncture" } }, additionalProperties: false }, annotations: { title: "Remedy lookup", ...RO }, run: lookup },
+  { name: "health_modality_search", title: "Health Stories: search remedies", description: "Search " + N_MODS + " remedies by symptom, goal or condition in plain English or German (query, ranked), or by exact keyword and category. Each result includes evidence tier, caveats, sources and a page link. Not medical advice.", inputSchema: { type: "object", properties: { query: { type: "string", maxLength: 200, description: "Symptom or goal in plain language, e.g. trouble sleeping, Gallenblase" }, keyword: { type: "string", maxLength: 200 }, category: { type: "string", maxLength: 80 }, lang: { type: "string", enum: ["en", "de"] }, limit: { type: "integer", minimum: 1, maximum: 25 } }, additionalProperties: false }, annotations: { title: "Search remedies", ...RO }, run: search },
+  { name: "health_modality_compare", title: "Health Stories: compare remedies", description: "Compare 2 to 4 of the " + N_MODS + " remedies side by side: summaries, evidence tiers, caveats and primary sources.", inputSchema: { type: "object", required: ["modalities"], properties: { modalities: { type: "array", minItems: 2, maxItems: 4, items: { type: "string", maxLength: 200 } } }, additionalProperties: false }, annotations: { title: "Compare remedies", ...RO }, run: compare },
+  { name: "vitruvian_story_search", title: "Health Stories: search labeled example stories", description: "Search the " + N_STORIES + " labeled example stories (Seed 2022 · Demo) by condition, symptom or treatment. Returns title, condition, tags, short points, takeaway and a page link. Personal experiences, not clinical evidence.", inputSchema: { type: "object", properties: { query: { type: "string", maxLength: 200, description: "e.g. Lyme, brain fog, acid reflux" }, limit: { type: "integer", minimum: 1, maximum: 25 } }, additionalProperties: false }, annotations: { title: "Search example stories", ...RO }, run: storySearch }
 ];
 
 function handleRpc(m) {
@@ -361,7 +385,7 @@ const WL_ORIGIN_RE = /^https:\/\/([a-z0-9-]+\.)?(vitruvian-7sp|healthstories-59u
 const WL_EMAIL_RE = /^[^\s@<>()\[\]\\,;:"]+@[^\s@<>()\[\]\\,;:"]+\.[A-Za-z]{2,}$/;
 const WL_WINDOW_MS = 10 * 60_000;
 const WL_MAX_PER_WINDOW = 5;
-const WL_DAILY_CAP = 300; // protects the free KV write quota
+const WL_DAILY_CAP = 100; // protects the free KV write quota (1,000 writes/day per account, shared with the bot log budget; each signup = 2 writes)
 const wlBuckets = new Map();
 function wlRate(request) {
   const ip = clientIp(request), now = Date.now();
@@ -386,7 +410,7 @@ async function waitlist(request, env) {
   const lang = d.lang === "de" ? "de" : "en";
   const key = "e:" + email;
   if (await env.WAITLIST.get(key)) return json({ ok: true, already: true });
-  const day = "cap:" + new Date().toISOString().slice(0, 10);
+  const day = "cap:wl:" + new Date().toISOString().slice(0, 10); // UTC day = Cloudflare quota reset
   const used = Number(await env.WAITLIST.get(day)) || 0;
   if (used >= WL_DAILY_CAP) return json({ ok: false, error: "try_later" }, 503);
   await env.WAITLIST.put(key, JSON.stringify({ email, lang, at: new Date().toISOString() }));
@@ -406,14 +430,14 @@ export default {
       const all = mods();
       if (url.pathname === "/" || url.pathname === "/health") {
         if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
-        return json({ ok: true, server: INFO, endpoints: { mcp: "/mcp", tools: "/tools", openapi: "/openapi.json", rest: "/api/<tool_name>", llms: "/llms.txt" }, tool_count: TOOLS.length, catalog: { total_modalities: all.length, total_verified_sources: catalog.total_verified_sources, updated_at: catalog.updated_at, provenance: "open-web-reference" }, public_demo_stories: publicStories().length, note: DISCLAIMER });
+        return json({ ok: true, server: INFO, endpoints: { mcp: "/mcp", tools: "/tools", openapi: "/openapi.json", rest: "/api/<tool_name>", llms: "/llms.txt" }, tool_count: TOOLS.length, catalog: { total_modalities: all.length, total_verified_sources: catalog.total_verified_sources, updated_at: catalog.updated_at, provenance: "open-web-reference" }, public_demo_stories: publicStories().length, site: SITE, note: DISCLAIMER });
       }
       if (url.pathname === "/tools" && request.method === "GET") return json({ tools: TOOLS.map(({ run, ...t }) => t), note: DISCLAIMER });
       if (url.pathname === "/robots.txt" && request.method === "GET") {
         return text("User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: GPTBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\n\n# " + url.origin + "/llms.txt\n");
       }
       if (url.pathname === "/llms.txt" && request.method === "GET") {
-        return text("# Vitruvian Stories & Remedies (read-only MCP)\n\n> " + all.length + " modalities, " + (catalog.total_verified_sources || 0) + " verified sources. Provenance: open-web-reference. Zero patient records. " + DISCLAIMER + "\n\n- POST " + url.origin + "/mcp\n- GET " + url.origin + "/openapi.json\n- POST " + url.origin + "/api/health_modality_lookup\n- POST " + url.origin + "/api/health_modality_search\n- POST " + url.origin + "/api/health_modality_compare\n- POST " + url.origin + "/api/vitruvian_story_search\n");
+        return text("# Health Stories by Vitruvian (read-only MCP)\n\n> " + all.length + " remedies and integrative approaches, " + (catalog.total_verified_sources || 0) + " primary-source citations, " + publicStories().length + " labeled example stories. Provenance: open-web-reference. Zero patient records. " + DISCLAIMER + "\n\nSite: " + SITE + "/ (one page per remedy: " + SITE + "/remedies/<id>/, site llms.txt: " + SITE + "/llms.txt)\n\n- POST " + url.origin + "/mcp\n- GET " + url.origin + "/openapi.json\n- POST " + url.origin + "/api/health_modality_lookup\n- POST " + url.origin + "/api/health_modality_search\n- POST " + url.origin + "/api/health_modality_compare\n- POST " + url.origin + "/api/vitruvian_story_search\n");
       }
       if (url.pathname === "/openapi.json" && request.method === "GET") {
         const paths = { "/health": { get: { summary: "Health", responses: { "200": { description: "OK" } } } }, "/mcp": { post: { summary: "MCP Streamable HTTP", responses: { "200": { description: "JSON-RPC" } } } } };

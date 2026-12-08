@@ -4,14 +4,15 @@ import { wrap } from "./botdoor/botlog.js";
 const card = (origin) => ({
   name: "vitruvian-stories-mcp",
   title: "Vitruvian Stories & Remedies (read-only)",
-  version: "0.1.0",
-  description: "Free, read-only reference tools: open-web health modality lookup, search and compare with primary sources, plus three paraphrased demo stories. No sign-in. Zero patient data. Not medical advice.",
+  version: "0.1.2",
+  description: "Free, read-only Health Stories tools: look up, search (English or German) and compare 575 remedies with evidence tiers and 1,028 primary-source citations, plus 94 labeled example stories. No sign-in. Zero patient data. Not medical advice.",
+  website: "https://healthstories-59u.pages.dev/",
   transport: { type: "streamable-http", url: origin + "/mcp" },
   remotes: [{ type: "streamable-http", url: origin + "/mcp" }],
   authentication: { required: false },
   tools: ["health_modality_lookup", "health_modality_search", "health_modality_compare", "vitruvian_story_search"],
   openapi: origin + "/openapi.json", llms_txt: origin + "/llms.txt", health: origin + "/health",
-  disclaimer: "Neutral open-web reference and paraphrased demo stories only. Not medical advice, diagnosis, or treatment. Emergencies: 911 or 988."
+  disclaimer: "Neutral open-web reference and labeled example stories only. Personal experiences are not clinical evidence. Not medical advice, diagnosis, or treatment. Emergencies: 911 or 988."
 });
 const wrapped = wrap(inner, card);
 // MCP registry HTTP domain verification (public key only; the private key stays off the worker).
