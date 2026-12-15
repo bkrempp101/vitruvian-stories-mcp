@@ -4,8 +4,8 @@ import { wrap } from "./botdoor/botlog.js";
 const card = (origin) => ({
   name: "vitruvian-stories-mcp",
   title: "Vitruvian Stories & Remedies (read-only)",
-  version: "0.1.3",
-  description: "Free, read-only Health Stories tools: look up, search (English or German) and compare 575 remedies with evidence tiers and 1,028 primary-source citations, plus 118 labeled stories (94 Seed 2022 · Demo examples and 24 public-web-story summaries with publisher links). No sign-in. Zero patient data. Not medical advice.",
+  version: "0.2.0",
+  description: "Free, read-only Health Stories tools: look up, search (English or German) and compare 1,529 remedies with evidence tiers and 3,338 primary-source citations, plus 243 labeled stories (94 Seed 2022 · Demo examples and 149 public-web-story summaries with publisher links). No sign-in. Zero patient data. Not medical advice.",
   website: "https://healthstories-59u.pages.dev/",
   transport: { type: "streamable-http", url: origin + "/mcp" },
   remotes: [{ type: "streamable-http", url: origin + "/mcp" }],

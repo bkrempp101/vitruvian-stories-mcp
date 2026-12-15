@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.workers.ksystemnotifications.vitruvian-stories-mcp/vitruvian-stories",
   "title": "Vitruvian Stories & Remedies",
-  "description": "Free read-only lookup, search and compare of 575 remedies with sources, plus 118 labeled stories (94 Seed 2022 · Demo examples, 24 public-web-story summaries).",
-  "version": "0.1.3",
+  "description": "Free read-only lookup, search and compare of 1,529 remedies with sources, plus 243 labeled stories (94 Seed 2022 \u00b7 Demo examples, 149 public-web-story summaries).",
+  "version": "0.2.0",
   "websiteUrl": "https://healthstories-59u.pages.dev/",
   "repository": {
     "url": "https://github.com/bkrempp101/vitruvian-stories-mcp",
