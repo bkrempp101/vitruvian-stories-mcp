@@ -1,6 +1,6 @@
 # Vitruvian Stories MCP
 
-Free, read-only [Model Context Protocol](https://modelcontextprotocol.io/) server for [Health Stories](https://healthstories-59u.pages.dev/). AI agents can look up, search, and compare 1,529 remedies and integrative approaches with evidence tiers (3,338 primary-source citations) and search 243 labeled stories: 94 example stories (Seed 2022 · Demo) plus 149 publicly published stories summarized in our own words with links back to their publishers (public-web-story). Every result links to its page on the site.
+Free, read-only [Model Context Protocol](https://modelcontextprotocol.io/) server for [Health Stories](https://healthstories-59u.pages.dev/). AI agents can look up, search, and compare 2,237 remedies, integrative approaches and pressure points with evidence tiers (5,140 primary-source citations) and search 831 labeled stories: 94 example stories (Seed 2022 · Demo) plus 737 publicly published stories summarized in our own words with links back to their publishers (public-web-story). Every result links to its page on the site.
 
 **Not medical advice.** This is a neutral open-web reference plus labeled stories only (Seed 2022 · Demo examples and public-web-story summaries; the latter are not Seed 2022 and not consented donations). Personal experiences are not clinical evidence. It is not a diagnosis or a treatment. Review primary sources and consult a qualified clinician. Emergencies: 911 or 988.
 
@@ -18,10 +18,10 @@ This repository is the public Cloudflare Worker source for the Health Stories to
 
 | Tool | What it does |
 | --- | --- |
-| `health_modality_lookup` | Look up one of 1,529 remedies by name or alias, with evidence tier, safety caveats, primary sources and a page link. |
+| `health_modality_lookup` | Look up one of 2,237 remedies/points by name or alias, with evidence tier, safety caveats, primary sources and a page link. |
 | `health_modality_search` | Search by symptom or goal in English or German (ranked), or by category or keyword. |
 | `health_modality_compare` | Compare 2 to 4 remedies on summaries, evidence tiers, caveats and primary sources. |
-| `vitruvian_story_search` | Search the 243 labeled stories — 94 Seed 2022 · Demo examples plus 149 public-web-story summaries with publisher and source link (title, condition, tags, short points, takeaway, page link). Not live patient records. |
+| `vitruvian_story_search` | Search the 831 labeled stories — 94 Seed 2022 · Demo examples plus 737 public-web-story summaries with publisher and source link (title, condition, tags, short points, takeaway, page link). Not live patient records. |
 
 The worker refuses personal identifiers and individualized clinical questions. Searches are not stored.
 
@@ -39,9 +39,13 @@ REST twins: `POST /api/<tool_name>`. Discovery: `GET /health`, `GET /tools`, `GE
 }
 ```
 
+## Update 2026-12-17 (interim)
+
+708 pressure-point records added under the new **Pressure Points & Body Maps** category (all 361 classical + 48 WHO extra points, Thai sen, auricular, scalp, Korean hand, shiatsu, marma, reflexology, trigger points, Chapman) and 588 new public-web stories, taking the data to 2,237 remedies/points and 831 stories. Descriptive locations only, no needling instructions. The live endpoint serves these counts after the next Cloudflare deploy (`npx wrangler deploy`); until then it serves the previously deployed version. The full Health Stories website data has 247 stories and 731 remedies with 1,223 verified sources: [stories](https://healthstories-59u.pages.dev/stories/), [remedies](https://healthstories-59u.pages.dev/remedies/), [for agents](https://healthstories-59u.pages.dev/for-ai/). The site catalog's remedies and stories that are not in this repository, merged with this data, would bring the combined unique totals higher still. Collection continues every 15 minutes; final compile 2026-12-23.
+
 ## Update 2026-12-14
 
-954 new modalities and 125 new public-web stories added from a 72-hour open-web sweep (2026-12-11 to 2026-12-14), deduplicated against the previous catalog (575 remedies / 118 stories) and against the live site data (731 remedies / 247 stories). The live endpoint serves these counts after the next Cloudflare deploy (`npx wrangler deploy`); until then it serves the previously deployed version. The full Health Stories website data has 247 stories and 731 remedies with 1,223 verified sources: [stories](https://healthstories-59u.pages.dev/stories/), [remedies](https://healthstories-59u.pages.dev/remedies/), [for agents](https://healthstories-59u.pages.dev/for-ai/). The site catalog's 156 remedies and 153 stories that are not in this repository, merged with this data, would bring the combined unique totals to 1,685 remedies and 396 stories.
+954 new modalities and 125 new public-web stories added from a 72-hour open-web sweep (2026-12-11 to 2026-12-14), deduplicated against the previous catalog (575 remedies / 118 stories) and against the live site data (731 remedies / 247 stories).
 
 ## Links
 
